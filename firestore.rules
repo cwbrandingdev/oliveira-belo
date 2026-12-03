@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Tudo bloqueado para o navegador. Libere coleção por coleção quando precisar.
+    // O Firebase Admin (servidor) não passa por estas regras.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
